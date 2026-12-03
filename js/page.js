@@ -122,6 +122,27 @@
     if (!ok) c.classList.add('is-wrong');
     answer.innerHTML = `<b class="${ok ? 'good' : 'bad'}">${ok ? 'Juste.' : `Non : il fallait ${ACT[hand.ans]}.`}</b>${hand.why}`;
   }));
-  document.getElementById('try-next').addEventListener('click', () => { n++; show(); });
+  // Le saut de magicien : les cartes s'envolent en virevoltant vers la droite, les nouvelles sautent depuis la gauche
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let busy = false;
+  const hop = (el, i, out) => {
+    const d = out ? 1 : -1, k = [
+      { transform: 'none', opacity: 1 },
+      { transform: `translate(${d * 90}px, -110px) rotate(${d * 200}deg) scale(1.08)`, opacity: 1, offset: 0.5 },
+      { transform: `translate(${d * 260}px, -40px) rotate(${d * 380}deg) scale(0.9)`, opacity: 0 },
+    ];
+    return el.animate(out ? k : [...k].reverse(), { duration: 560, delay: i * 90, easing: out ? 'cubic-bezier(0.5, 0, 0.75, 0)' : 'cubic-bezier(0.25, 1, 0.5, 1)', fill: 'backwards' }).finished;
+  };
+  document.getElementById('try-next').addEventListener('click', async () => {
+    if (busy) return;
+    n++;
+    if (still) return show();
+    busy = true;
+    const olds = [...document.querySelectorAll('#try-dealer .pcard, #try-me .pcard')];
+    await Promise.all(olds.map((el, i) => hop(el, i, true).then(() => { el.style.opacity = 0; })));
+    show();
+    await Promise.all([...document.querySelectorAll('#try-dealer .pcard, #try-me .pcard')].map((el, i) => hop(el, i, false)));
+    busy = false;
+  });
   show();
 })();

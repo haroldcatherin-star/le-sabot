@@ -81,6 +81,9 @@
       </div>
     </section>
 
+    <!-- Le ruban : le paquet s'étale puis se retourne en vague -->
+    <div class="ribbon" aria-hidden="true"><div class="ribbon__stage" id="ribbon"></div></div>
+
     <!-- Une vraie main d'entraînement -->
     <section class="try" aria-labelledby="try-title">
       <svg class="frame" data-draw="frame" data-color="carmin" aria-hidden="true"></svg>
@@ -109,6 +112,7 @@
     <!-- La fin : s'asseoir -->
     <section class="close" aria-labelledby="close-title">
       <svg class="close__sun" data-draw="sun" aria-hidden="true"></svg>
+      <div class="close__ring" id="ring" aria-hidden="true"></div>
       <div class="container close__inner">
         <h2 id="close-title" class="section-title">La table est ouverte</h2>
         <p>Gratuit, dans ton navigateur. Tes progrès restent sur ton appareil.</p>
@@ -127,5 +131,6 @@
 
   <script src="./js/page.js"></script>
   <script src="./js/cards.js" defer></script>
+  <script src="./js/flourish.js" defer></script>
 </body>
 </html>

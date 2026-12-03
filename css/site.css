@@ -130,6 +130,29 @@ html.js-3d .facts__list li.is-on { opacity: 1; transform: none; }
 .foot p { font-size: var(--text-sm); color: var(--color-muted); max-width: 60ch; }
 .foot .brand { font-size: var(--text-lg); }
 
+/* ---------- Cartes de spectacle : retournables, à la taille de leur scène ---------- */
+.fk { --w: 64px; position: absolute; left: 50%; top: 50%; width: var(--w); aspect-ratio: 5 / 7; margin: calc(var(--w) * -0.7) 0 0 calc(var(--w) * -0.5); transform-style: preserve-3d; }
+.fk__in { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 560ms var(--ease-in-out); }
+.fk.is-back .fk__in { transform: rotateY(180deg); }
+.fk .pcard { --w: inherit; position: absolute; inset: 0; width: auto; border-radius: calc(var(--w) * 0.07); backface-visibility: hidden; }
+.fk .pcard::before { inset: calc(var(--w) * 0.06); }
+.fk .pcard .ix { top: 8%; left: 11%; font-size: calc(var(--w) * 0.22); }
+.fk .pcard .ix small { font-size: calc(var(--w) * 0.16); }
+.fk .pcard .big { font-size: calc(var(--w) * 0.46); }
+.fk .pcard .big.suit { font-size: calc(var(--w) * 0.42); }
+.fk .pcard.is-back { transform: rotateY(180deg); background: radial-gradient(circle at 50% 50%, var(--color-laiton) 0 7%, transparent 8%), repeating-radial-gradient(circle at 50% 50%, var(--color-carmin) 0 3px, var(--color-carmin-deep) 3px 5px); outline: var(--rule-hair) solid var(--color-laiton); outline-offset: calc(var(--w) * -0.07); }
+.fk .pcard.is-back::before { display: none; }
+
+/* Le ruban, entre les chiffres et la main d'essai */
+.ribbon { position: relative; overflow: hidden; height: clamp(190px, 22vw, 260px); background: var(--color-carmin-deep); border-block: var(--rule-hair) solid var(--color-laiton); perspective: 1000px; }
+.ribbon__stage { position: absolute; inset: 0; }
+.ribbon .fk { --w: clamp(48px, 5.4vw, 74px); }
+
+/* Le soleil de cartes autour de la dernière section */
+.close__ring { position: absolute; inset: 0; pointer-events: none; perspective: 1200px; }
+.close__ring .fk { --w: 58px; }
+.close__inner { position: relative; z-index: var(--z-base); }
+
 /* ---------- L'arrivée : les portes de la salle de jeu ---------- */
 .intro { position: fixed; inset: 0; z-index: calc(var(--z-sticky-nav) + 1); pointer-events: none; }
 .intro__door { position: absolute; top: 0; bottom: 0; width: 50%; background: var(--color-carmin-deep); transition: transform 900ms var(--ease-in-out); }
@@ -163,6 +186,7 @@ html.js-3d .facts__list li.is-on { opacity: 1; transform: none; }
 }
 @media (max-width: 40rem) {
   .pcard { --w: 84px; }
+  .close__ring { display: none; }
   .nav__link { font-size: var(--text-sm); }
   .hero__stage { height: 230px; }
   .try__inner { padding-inline: var(--space-lg); }
