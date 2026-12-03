@@ -78,7 +78,8 @@
     window.sabotIntroEnd = performance.now() + OPEN + 350;
     let t1, t2;
     const open = () => { clearTimeout(t1); intro.classList.add('is-open'); root.classList.add('is-arrived'); t2 = setTimeout(end, DONE - OPEN); };
-    const end = () => { clearTimeout(t2); intro.remove(); root.classList.remove('is-arriving', 'is-arrived'); };
+    // Les portes s'en vont après leur glissade ; le texte garde ses classes jusqu'à la fin de sa montée (1,5 s)
+    const end = () => { clearTimeout(t2); intro.remove(); setTimeout(() => root.classList.remove('is-arriving', 'is-arrived'), 700); };
     const skip = () => { window.sabotIntroEnd = 0; open(); removeEventListener('pointerdown', skip); removeEventListener('keydown', skip); };
     requestAnimationFrame(() => intro.classList.add('is-in'));
     t1 = setTimeout(open, OPEN);

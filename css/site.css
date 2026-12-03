@@ -143,7 +143,7 @@ html.js-3d .facts__list li.is-on { opacity: 1; transform: none; }
 .intro__mono { position: relative; width: clamp(96px, 10vw, 136px); aspect-ratio: 170 / 220; height: auto; padding: var(--space-xs); background: var(--color-carmin-deep); transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out); }
 .intro.is-in .intro__line { transform: scaleX(1); }
 @starting-style { .intro__mono { opacity: 0; transform: translateY(12px) scale(0.92); } }
-.intro.is-in .intro.is-open .intro__seal { opacity: 0; transition-duration: var(--dur-short); }
+.intro.is-open .intro__seal { opacity: 0; transition-duration: var(--dur-short); }
 .intro.is-open .intro__door--l { transform: translateX(-101%); }
 .intro.is-open .intro__door--r { transform: translateX(101%); }
 /* Le texte du héros monte en place pendant que les portes s'écartent */
