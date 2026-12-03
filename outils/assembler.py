@@ -19,9 +19,9 @@ def css(path: Path) -> str:
 
 def build(src: str, dst: str) -> Path:
     html = (ROOT / src).read_text(encoding="utf-8")
-    html = re.sub(r'<link rel="stylesheet" href="\./([^"]+)">',
+    html = re.sub(r'<link rel="stylesheet" href="\./([^"?]+)(?:\?[^"]*)?">',
                   lambda m: "<style>\n" + css(ROOT / m.group(1)) + "\n</style>", html)
-    html = re.sub(r'<script src="\./([^"]+)"( defer)?></script>',
+    html = re.sub(r'<script src="\./([^"?]+)(?:\?[^"]*)?"( defer)?></script>',
                   lambda m: "<script>\n" + (ROOT / m.group(1)).read_text(encoding="utf-8").replace("</script", "<\\/script") + "\n</script>", html)
     for a, b in PAGES.items():  # les liens entre pages pointent vers les fichiers assemblés
         html = html.replace(f'href="./{a}', f'href="./{b}')
