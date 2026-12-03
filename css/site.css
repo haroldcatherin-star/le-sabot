@@ -1,0 +1,175 @@
+/* Hallmark · shape: le sabot, le mélange, l'éventail, la main, la table · genre: editorial · theme: custom · job: try · idea: "l'éventail de cartes est le soleil Art déco de la marque, et le sabot qui le distribue lui donne son nom" · vibe: "Art déco, carmin et laiton, croupier calme"
+ * paper: #7E1420 · accent: #C4A46A · display: Anybody · body: Hanken Grotesk · hero: un sabot 3D distribue cinq cartes qui s'ouvrent en éventail sous le soleil · nav: le monogramme, le nom et une action · footer: le monogramme et les règles supposées · imagery: cartes 3D Three.js, aucune photo · signature: le sabot qui distribue l'éventail
+ * axes: dark/display-condensed/chromatic-red · posture: carmin plein, laiton en filets seulement, une section ivoire pour la main d'essai · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V5 · weakest: E, trois scènes 3D liées au défilement; les cartes suivent des repères HTML pour ne jamais passer sous le texte */
+@import url("./tokens.css");
+@import url("./base.css");
+
+body { background: var(--color-carmin-deep); }
+.container { max-width: var(--container); }
+
+/* Le canvas 3D est fixe, entre les fonds des sections et leur texte */
+.scene { position: fixed; inset: 0; width: 100%; height: 100%; z-index: var(--z-base); pointer-events: none; }
+.no-webgl .scene { display: none; }
+main > section > .container, main > section > .facts__pin, .nav, .foot { position: relative; z-index: var(--z-raised); }
+.anchor { pointer-events: none; }
+
+/* ---------- Ornements partagés ---------- */
+svg.frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.rule { display: flex; align-items: center; gap: var(--space-sm); width: min(520px, 80%); margin-inline: auto; color: var(--color-laiton); }
+.rule::before, .rule::after { content: ""; flex: 1; height: var(--rule-hair); background: currentColor; }
+.rule svg { width: 34px; height: 12px; flex: none; }
+.section-title { font: 700 var(--text-section)/0.98 var(--font-display); font-variation-settings: "wdth" 58; letter-spacing: -0.005em; text-align: center; }
+
+/* ---------- Boutons ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 var(--space-xl); border: var(--rule-hair) solid var(--color-laiton); outline: var(--rule-hair) solid color-mix(in oklab, var(--color-laiton) 50%, transparent); outline-offset: 4px; background: transparent; color: var(--color-ivoire); font: 600 var(--text-md)/1 var(--font-body); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.btn:hover { background: var(--color-laiton); color: var(--color-carmin-deep); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn--dark { color: var(--color-carmin); border-color: var(--color-carmin); outline-color: color-mix(in oklab, var(--color-carmin) 40%, transparent); }
+.btn--dark:hover { background: var(--color-carmin); color: var(--color-ivoire); }
+.btn--dark:focus-visible { outline-color: var(--color-carmin); }
+
+/* ---------- Navigation ---------- */
+.nav { height: var(--nav-h); position: absolute; top: 0; left: 0; right: 0; }
+.nav__row { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); }
+.brand { display: inline-flex; align-items: center; gap: var(--space-sm); color: var(--color-ivoire); text-decoration: none; font: 700 var(--text-xl)/1 var(--font-display); font-variation-settings: "wdth" 52; text-transform: uppercase; letter-spacing: var(--tracking-display); }
+.brand__mono { width: 30px; height: 40px; }
+.brand:focus-visible, .nav__link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+.nav__link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-xs); color: var(--color-ivoire); font-weight: 500; white-space: nowrap; text-decoration: underline; text-decoration-color: var(--color-laiton); text-underline-offset: 6px; transition: color var(--dur-short) var(--ease-out); }
+.nav__link:hover { color: var(--color-laiton-clair); }
+.nav__link:active { color: var(--color-laiton); }
+
+/* ---------- Héros ---------- */
+.hero { position: relative; overflow: hidden; min-height: 100svh; display: grid; align-items: center; background: radial-gradient(70% 60% at 50% 36%, var(--color-carmin) 0%, var(--color-carmin-deep) 100%); }
+.hero .frame { inset: var(--space-md); width: calc(100% - 2 * var(--space-md)); height: calc(100% - 2 * var(--space-md)); }
+.hero__rays { position: absolute; left: 50%; top: 34%; width: 1800px; height: 1800px; transform: translate(-50%, -50%); pointer-events: none; }
+.hero__inner { display: grid; justify-items: center; text-align: center; padding-top: var(--nav-h); padding-bottom: var(--space-2xl); }
+.hero__stage { width: min(560px, 100%); height: clamp(220px, 34svh, 340px); }
+.wordmark { margin-top: var(--space-lg); font: 700 var(--text-display)/0.88 var(--font-display); font-variation-settings: "wdth" 52; text-transform: uppercase; letter-spacing: var(--tracking-display); color: var(--color-ivoire); }
+.hero .rule { margin-top: var(--space-md); }
+.hero__lede { margin-top: var(--space-md); max-width: 34ch; font-size: var(--text-lead); color: var(--color-ink-2); }
+.hero .btn { margin-top: var(--space-xl); }
+
+/* ---------- Deux jeux ---------- */
+.games { position: relative; padding-block: var(--section-gap); background: var(--color-carmin-deep); }
+.games__grid { margin-top: var(--space-2xl); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--gap-columns); align-items: center; }
+.games__deck { height: clamp(320px, 46svh, 460px); }
+.game h3 { font: 700 var(--text-title)/1 var(--font-display); font-variation-settings: "wdth" 70; color: var(--color-laiton-clair); padding-bottom: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-laiton); }
+.game:first-child { text-align: right; }
+.game ul { list-style: none; margin: 0; padding: 0; }
+.game li { border-bottom: var(--rule-hair) solid color-mix(in oklab, var(--color-laiton) 30%, transparent); }
+.game__link { display: grid; gap: var(--space-3xs); padding-block: var(--space-md); color: inherit; text-decoration: none; transition: color var(--dur-short) var(--ease-out); }
+.game__link:hover strong { color: var(--color-laiton-clair); text-decoration: underline; text-decoration-color: var(--color-laiton); text-underline-offset: 5px; }
+.game__link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+.game strong { font: 600 var(--text-lg)/1.25 var(--font-body); color: var(--color-ivoire); }
+.game span { color: var(--color-muted); }
+
+/* ---------- L'éventail des chiffres ---------- */
+/* Sans 3D : une simple liste. Avec la 3D prête : une longue section épinglée où l'éventail s'ouvre. */
+.facts { position: relative; padding-block: var(--section-gap); background: radial-gradient(80% 50% at 50% 50%, var(--color-carmin) 0%, var(--color-carmin-deep) 100%); }
+.facts__inner { display: grid; justify-items: center; text-align: center; }
+.facts__fan { display: none; }
+.facts__list { list-style: none; margin: var(--space-xl) 0 0; padding: 0; display: grid; gap: var(--space-lg); max-width: 40ch; }
+.facts__list li { font-size: var(--text-lead); color: var(--color-ink-2); }
+.facts__list li b { display: block; font: 700 var(--text-2xl)/1.1 var(--font-display); font-variation-settings: "wdth" 60; color: var(--color-laiton-clair); font-variant-numeric: tabular-nums; }
+html.js-3d .facts { height: 320svh; padding-block: 0; }
+html.js-3d .facts__pin { position: sticky; top: 0; height: 100svh; display: grid; align-items: center; }
+html.js-3d .facts__inner { padding-top: var(--space-xl); }
+html.js-3d .facts__fan { display: block; width: min(980px, 100%); height: clamp(260px, 44svh, 420px); margin-top: var(--space-md); }
+html.js-3d .facts__list { margin-top: var(--space-lg); gap: 0; min-height: 5.5em; }
+html.js-3d .facts__list li { grid-area: 1 / 1; opacity: 0; transform: translateY(8px); transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out); }
+html.js-3d .facts__list li.is-on { opacity: 1; transform: none; }
+
+/* ---------- Essaie une main ---------- */
+.try { position: relative; padding-block: var(--section-gap); background: var(--color-ivoire); color: var(--color-noir); }
+.try .frame { inset: var(--space-md); width: calc(100% - 2 * var(--space-md)); height: calc(100% - 2 * var(--space-md)); }
+.try__inner { display: grid; justify-items: center; text-align: center; }
+.try .section-title { color: var(--color-carmin); }
+.try__prompt { margin-top: var(--space-lg); font: 600 var(--text-xl)/1.2 var(--font-display); font-variation-settings: "wdth" 85; }
+.try__table { margin-top: var(--space-xl); display: flex; justify-content: center; gap: var(--space-3xl); flex-wrap: wrap; }
+.seat { display: grid; justify-items: center; gap: var(--space-sm); }
+.seat__label { font-size: var(--text-sm); color: color-mix(in oklab, var(--color-noir) 70%, var(--color-ivoire)); }
+.hand { display: flex; gap: var(--space-sm); }
+.pcard { --w: 104px; position: relative; width: var(--w); aspect-ratio: 5 / 7; border-radius: 6px; background: var(--color-ivoire); color: var(--color-noir); box-shadow: 0 1px 2px color-mix(in oklab, var(--color-noir) 25%, transparent), 0 14px 26px -14px color-mix(in oklab, var(--color-noir) 70%, transparent); outline: var(--rule-hair) solid var(--color-ivoire-2); }
+.pcard::before { content: ""; position: absolute; inset: 6px; border: var(--rule-hair) solid var(--color-laiton); border-radius: 3px; }
+.pcard.is-red { color: var(--color-coeur); }
+.pcard .ix { position: absolute; top: 10px; left: 11px; z-index: 1; display: grid; justify-items: center; padding: 1px; background: var(--color-ivoire); font: 700 20px/0.9 var(--font-display); font-variation-settings: "wdth" 55; }
+.pcard .ix small { font: 400 14px/1 var(--font-suit); margin-top: var(--space-3xs); }
+.pcard .big { position: absolute; inset: 0; display: grid; place-items: center; font: 700 46px/1 var(--font-display); font-variation-settings: "wdth" 52; }
+.pcard .big.suit { font: 400 42px/1 var(--font-suit); }
+.pcard.is-back { background: var(--color-carmin); color: var(--color-ivoire); outline-color: var(--color-carmin-deep); }
+.chips { margin-top: var(--space-xl); display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-xs); }
+.chip { min-height: 48px; padding: 0 var(--space-lg); border: var(--rule-hair) solid var(--color-carmin); border-radius: var(--radius-input); background: transparent; color: var(--color-carmin); font: 600 var(--text-md)/1 var(--font-body); cursor: pointer; white-space: nowrap; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.chip:hover:not(:disabled) { background: var(--color-carmin); color: var(--color-ivoire); }
+.chip:active:not(:disabled) { transform: translateY(1px); }
+.chip:focus-visible { outline: 2px solid var(--color-carmin); outline-offset: 3px; }
+.chip:disabled { opacity: 0.4; cursor: not-allowed; }
+.chip.is-right { background: color-mix(in oklab, var(--color-ok) 85%, var(--color-noir)); border-color: var(--color-ok); color: var(--color-ivoire); opacity: 1; }
+.chip.is-wrong { text-decoration: line-through; opacity: 1; }
+.try__answer { min-height: 4.8em; max-width: 52ch; margin-top: var(--space-lg); }
+.try__answer b { display: block; font: 700 var(--text-xl)/1.2 var(--font-display); font-variation-settings: "wdth" 70; margin-bottom: var(--space-2xs); }
+.try__answer .good { color: var(--color-ok); } .try__answer .bad { color: var(--color-carmin); }
+.try__actions { margin-top: var(--space-md); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-lg); }
+.try__more { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-carmin); font-weight: 600; text-decoration: underline; text-underline-offset: 5px; }
+.try__more:hover { color: var(--color-coeur); }
+.try__more:focus-visible { outline: 2px solid var(--color-carmin); outline-offset: 4px; }
+
+/* ---------- La table est ouverte ---------- */
+.close { position: relative; overflow: hidden; padding-block: var(--section-gap-l); background: var(--color-carmin); }
+.close__sun { position: absolute; left: 50%; bottom: -40px; width: 900px; height: 460px; transform: translateX(-50%); color: var(--color-laiton); opacity: 0.5; pointer-events: none; }
+.close__inner { display: grid; justify-items: center; text-align: center; }
+.close__inner > p:first-of-type { margin-top: var(--space-lg); font-size: var(--text-lead); color: var(--color-ink-2); }
+.close .btn { margin-top: var(--space-xl); }
+.close__honest { margin-top: var(--space-2xl); max-width: 46ch; font-size: var(--text-sm); color: var(--color-muted); }
+
+/* ---------- Pied ---------- */
+.foot { position: relative; padding-block: var(--space-xl); background: var(--color-noir); }
+.foot__row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-lg); }
+.foot p { font-size: var(--text-sm); color: var(--color-muted); max-width: 60ch; }
+.foot .brand { font-size: var(--text-lg); }
+
+/* ---------- L'arrivée : les portes de la salle de jeu ---------- */
+.intro { position: fixed; inset: 0; z-index: calc(var(--z-sticky-nav) + 1); pointer-events: none; }
+.intro__door { position: absolute; top: 0; bottom: 0; width: 50%; background: var(--color-carmin-deep); transition: transform 900ms var(--ease-in-out); }
+.intro__door--l { left: 0; }
+.intro__door--r { right: 0; }
+.intro__door .frame { inset: var(--space-md); width: calc(100% - var(--space-md)); height: calc(100% - 2 * var(--space-md)); }
+.intro__door--r .frame { left: 0; }
+.intro__door--l .frame { left: var(--space-md); }
+.intro__seal { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--space-md); transition: opacity var(--dur-long) var(--ease-out); }
+.intro__line { position: absolute; left: 0; right: 0; top: 50%; height: var(--rule-hair); background: var(--color-laiton); transform: scaleX(0); transition: transform 900ms var(--ease-out) 150ms; }
+.intro__mono { position: relative; width: clamp(96px, 10vw, 136px); aspect-ratio: 170 / 220; height: auto; padding: var(--space-xs); background: var(--color-carmin-deep); transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out); }
+.intro.is-in .intro__line { transform: scaleX(1); }
+@starting-style { .intro__mono { opacity: 0; transform: translateY(12px) scale(0.92); } }
+.intro.is-in .intro.is-open .intro__seal { opacity: 0; transition-duration: var(--dur-short); }
+.intro.is-open .intro__door--l { transform: translateX(-101%); }
+.intro.is-open .intro__door--r { transform: translateX(101%); }
+/* Le texte du héros monte en place pendant que les portes s'écartent */
+.is-arriving .hero__inner > :not(.anchor) { opacity: 0; transform: translateY(18px); }
+.is-arrived .hero__inner > :not(.anchor) { opacity: 1; transform: none; transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); }
+.is-arrived .hero__inner > .wordmark { transition-delay: 450ms; }
+.is-arrived .hero__inner > .rule { transition-delay: 560ms; }
+.is-arrived .hero__inner > .hero__lede { transition-delay: 660ms; }
+.is-arrived .hero__inner > .btn { transition-delay: 760ms; }
+
+/* ---------- Tablette et téléphone ---------- */
+@media (max-width: 60rem) {
+  .games__grid { grid-template-columns: minmax(0, 1fr); }
+  .games__deck { order: -1; height: 260px; }
+  .game:first-child { text-align: left; }
+  .try__table { gap: var(--space-xl); }
+}
+@media (max-width: 40rem) {
+  .pcard { --w: 84px; }
+  .nav__link { font-size: var(--text-sm); }
+  .hero__stage { height: 230px; }
+  .try__inner { padding-inline: var(--space-lg); }
+  .try__prompt { font-size: var(--text-lg); }
+  html.js-3d .facts__fan { height: 190px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn, .chip, .nav__link, .game__link, html.js-3d .facts__list li { transition: none; }
+  .intro { display: none; }
+}

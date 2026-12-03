@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La table, Le Sabot</title>
+  <meta name="description" content="Entraîne-toi aux maths du blackjack et du poker : stratégie de base, probas, comptage Hi-Lo, outs, pot odds, équités et probas clés.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..800&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="./css/table.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar__row">
+      <a class="brand" href="./index.html" aria-label="Le Sabot, retour à l’accueil">
+        <svg class="brand__mono" data-draw="mono" aria-hidden="true"></svg>
+        <span>Le Sabot</span>
+      </a>
+      <dl class="score" aria-label="Ta progression">
+        <div><dt>Série</dt><dd id="streak">0</dd></div>
+        <div><dt>Record</dt><dd id="best">0</dd></div>
+        <div><dt>Réussite</dt><dd id="acc">0 %</dd></div>
+      </dl>
+    </div>
+    <div class="container">
+      <nav class="tabs" id="tabs" role="tablist" aria-label="Jeux"></nav>
+      <div class="modes" id="modes"></div>
+    </div>
+  </header>
+
+  <main class="container" id="view"><p>Chargement de la table…</p></main>
+
+  <footer class="container table-foot">
+    <p>Règles supposées&#8239;: 6 jeux, le croupier reste sur 17 souple, double après séparation, abandon tardif. Probabilités arrondies. Au clavier&#8239;: les touches sont indiquées sur les boutons, Entrée pour la main suivante.</p>
+    <p>Tes progrès restent sur ton appareil. Le Sabot apprend à jouer juste, il ne promet jamais de gagner.</p>
+  </footer>
+
+  <script src="./js/page.js"></script>
+  <script src="./js/table.js"></script>
+</body>
+</html>

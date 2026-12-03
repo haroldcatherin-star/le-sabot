@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le Sabot, les maths du blackjack et du poker</title>
+  <meta name="description" content="Le Sabot entraîne aux maths du blackjack et du poker : stratégie de base, comptage Hi-Lo, outs, pot odds et équités, jusqu’au réflexe.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..800&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="./css/site.css">
+</head>
+<body>
+  <canvas class="scene" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <div class="container nav__row">
+      <a class="brand" href="#top" aria-label="Le Sabot, retour en haut">
+        <svg class="brand__mono" data-draw="mono" aria-hidden="true"></svg>
+        <span>Le Sabot</span>
+      </a>
+      <a class="nav__link" href="./table.html#blackjack/strategie">Entrer à la table</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Le sabot distribue l'éventail -->
+    <section class="hero" aria-labelledby="hero-title">
+      <svg class="hero__rays" data-draw="rays" aria-hidden="true"></svg>
+      <svg class="frame" data-draw="frame" aria-hidden="true"></svg>
+      <div class="container hero__inner">
+        <div class="anchor hero__stage" data-anchor="hero" aria-hidden="true"></div>
+        <h1 id="hero-title" class="wordmark">Le Sabot</h1>
+        <div class="rule" aria-hidden="true"><svg viewBox="0 0 34 12"><path d="M0 6 H10 M24 6 H34" stroke="currentColor"/><path d="M17 0 L23 6 L17 12 L11 6 Z" fill="currentColor"/></svg></div>
+        <p class="hero__lede">Les maths du blackjack et du poker, répétées jusqu’au réflexe.</p>
+        <a class="btn" href="./table.html#blackjack/strategie">Prendre place à la table</a>
+      </div>
+    </section>
+
+    <!-- Le mélange, entre les deux jeux -->
+    <section class="games" aria-labelledby="games-title">
+      <div class="container">
+        <h2 id="games-title" class="section-title">Deux jeux, sept exercices</h2>
+        <div class="games__grid">
+          <div class="game">
+            <h3>Blackjack</h3>
+            <ul>
+              <li><a class="game__link" href="./table.html#blackjack/strategie"><strong>Stratégie de base</strong><span>La bonne décision pour chaque main, contre chaque carte du croupier.</span></a></li>
+              <li><a class="game__link" href="./table.html#blackjack/probas"><strong>Probas</strong><span>Le risque de sauter, le tien et celui du croupier.</span></a></li>
+              <li><a class="game__link" href="./table.html#blackjack/comptage"><strong>Comptage Hi-Lo</strong><span>Les cartes défilent, tu tiens le compte, puis le true count.</span></a></li>
+            </ul>
+          </div>
+          <div class="anchor games__deck" data-anchor="shuffle" aria-hidden="true"></div>
+          <div class="game">
+            <h3>Poker</h3>
+            <ul>
+              <li><a class="game__link" href="./table.html#poker/outs"><strong>Outs</strong><span>Compter les cartes qui finissent ta main.</span></a></li>
+              <li><a class="game__link" href="./table.html#poker/pot-odds"><strong>Pot odds</strong><span>Suivre ou se coucher, au centime près.</span></a></li>
+              <li><a class="game__link" href="./table.html#poker/equites"><strong>Équités</strong><span>Qui part favori avant le flop, et de combien.</span></a></li>
+              <li><a class="game__link" href="./table.html#poker/probas-cles"><strong>Probas clés</strong><span>Les chiffres que tout joueur devrait savoir par cœur.</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- L'éventail des chiffres, au défilement -->
+    <section class="facts" aria-labelledby="facts-title">
+      <div class="facts__pin">
+        <div class="container facts__inner">
+          <h2 id="facts-title" class="section-title">Ce que le sabot sait</h2>
+          <div class="anchor facts__fan" data-anchor="fan" aria-hidden="true"></div>
+          <ol class="facts__list">
+            <li data-fact="0"><b>0,5 %</b> L’avantage du casino face à une stratégie de base parfaite.</li>
+            <li data-fact="1"><b>30,8 %</b> Des cartes valent 10 : quatre rangs sur treize.</li>
+            <li data-fact="2"><b>42,9 %</b> Le croupier saute presque une fois sur deux quand il montre un 5.</li>
+            <li data-fact="3"><b>4,7 %</b> La chance d’être servi un blackjack, une main sur 21 environ.</li>
+            <li data-fact="4"><b>35 %</b> Un tirage couleur au flop touche d’ici la river un peu plus d’une fois sur trois.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Une vraie main d'entraînement -->
+    <section class="try" aria-labelledby="try-title">
+      <svg class="frame" data-draw="frame" data-color="carmin" aria-hidden="true"></svg>
+      <div class="container try__inner">
+        <h2 id="try-title" class="section-title">Essaie une main</h2>
+        <p class="try__prompt" id="try-prompt">16 dur contre un 10. Ta décision&#8239;?</p>
+        <div class="try__table" aria-hidden="true">
+          <div class="seat"><span class="seat__label">Croupier</span><div class="hand" id="try-dealer"></div></div>
+          <div class="seat"><span class="seat__label">Toi</span><div class="hand" id="try-me"></div></div>
+        </div>
+        <div class="chips" role="group" aria-label="Ta décision">
+          <button class="chip" type="button" data-a="H">Tirer</button>
+          <button class="chip" type="button" data-a="S">Rester</button>
+          <button class="chip" type="button" data-a="D">Doubler</button>
+          <button class="chip" type="button" data-a="P">Séparer</button>
+          <button class="chip" type="button" data-a="R">Abandonner</button>
+        </div>
+        <div class="try__answer" id="try-answer" aria-live="polite"></div>
+        <div class="try__actions">
+          <button class="btn btn--dark" type="button" id="try-next">Une autre main</button>
+          <a class="try__more" href="./table.html#blackjack/strategie">Continuer à la table</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- La fin : s'asseoir -->
+    <section class="close" aria-labelledby="close-title">
+      <svg class="close__sun" data-draw="sun" aria-hidden="true"></svg>
+      <div class="container close__inner">
+        <h2 id="close-title" class="section-title">La table est ouverte</h2>
+        <p>Gratuit, dans ton navigateur. Tes progrès restent sur ton appareil.</p>
+        <a class="btn" href="./table.html#blackjack/strategie">Prendre place à la table</a>
+        <p class="close__honest">Le Sabot apprend à jouer juste. Il ne promet jamais de gagner&#8239;: le casino garde toujours un avantage.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="container foot__row">
+      <span class="brand"><svg class="brand__mono" data-draw="mono" aria-hidden="true"></svg><span>Le Sabot</span></span>
+      <p>Règles supposées&#8239;: 6 jeux, le croupier reste sur 17 souple, double après séparation, abandon tardif.</p>
+    </div>
+  </footer>
+
+  <script src="./js/page.js"></script>
+  <script src="./js/cards.js" defer></script>
+</body>
+</html>
